@@ -1,6 +1,5 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 import { words } from "../constants";
@@ -51,8 +50,8 @@ const Hero = () => {
                         </div>
 
                         <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-                            Hi, I’m Adrian, a developer based in Croatia with a passion for
-                            code.
+                            Hi, I’m Arunadevi , a Developer in India with a passion for
+                            coding and Cybersecurity.
                         </p>
 
                         <Button

@@ -7,33 +7,29 @@ gsap.registerPlugin(ScrollTrigger);
 
 const AppShowcase = () => {
     const sectionRef = useRef(null);
-    const rydeRef = useRef(null);
-    const libraryRef = useRef(null);
-    const ycDirectoryRef = useRef(null);
+    const resumeRef = useRef(null);
+    const portfolioRef = useRef(null);
 
     useGSAP(() => {
-        // Animation for the main section
+        // Fade-in for whole section
         gsap.fromTo(
             sectionRef.current,
             { opacity: 0 },
             { opacity: 1, duration: 1.5 }
         );
 
-        // Animations for each app showcase
-        const cards = [rydeRef.current, libraryRef.current, ycDirectoryRef.current];
+        // Animate projects on scroll
+        const cards = [resumeRef.current, portfolioRef.current];
 
         cards.forEach((card, index) => {
             gsap.fromTo(
                 card,
-                {
-                    y: 50,
-                    opacity: 0,
-                },
+                { y: 50, opacity: 0 },
                 {
                     y: 0,
                     opacity: 1,
                     duration: 1,
-                    delay: 0.3 * (index + 1),
+                    delay: 0.3 * index,
                     scrollTrigger: {
                         trigger: card,
                         start: "top bottom-=100",
@@ -47,40 +43,45 @@ const AppShowcase = () => {
         <div id="work" ref={sectionRef} className="app-showcase">
             <div className="w-full">
                 <div className="showcaselayout">
-                    <div ref={rydeRef} className="first-project-wrapper">
+
+                    {/* PROJECT 1 – AI Resume Analyzer */}
+                    <div ref={resumeRef} className="first-project-wrapper">
                         <div className="image-wrapper">
-                            <img src="/images/project1.png" alt="Ryde App Interface" />
+                            <img
+                                src="/images/project1.png"
+                                alt="AI Resume Analyzer"
+                            />
                         </div>
                         <div className="text-content">
                             <h2>
-                                On-Demand Rides Made Simple with a Powerful, User-Friendly App
-                                called Ryde
+                                AI Resume Analyzer – Smart Resume Screening
                             </h2>
                             <p className="text-white-50 md:text-xl">
-                                An app built with React Native, Expo, & TailwindCSS for a fast,
-                                user-friendly experience.
+                                An AI-powered web application that analyzes resumes,
+                                extracts skills, gives ATS-style ratings, and provides
+                                intelligent feedback for job applications.
                             </p>
                         </div>
                     </div>
 
+                    {/* PROJECT 2 – 3D Portfolio */}
                     <div className="project-list-wrapper overflow-hidden">
-                        <div className="project" ref={libraryRef}>
-                            <div className="image-wrapper bg-[#FFEFDB]">
+                        <div className="project" ref={portfolioRef}>
+                            <div className="image-wrapper bg-[#FFEFD5]">
                                 <img
                                     src="/images/project2.png"
-                                    alt="Library Management Platform"
+                                    alt="Interactive 3D Portfolio Website"
                                 />
                             </div>
-                            <h2>The Library Management Platform</h2>
-                        </div>
-
-                        <div className="project" ref={ycDirectoryRef}>
-                            <div className="image-wrapper bg-[#FFE7EB]">
-                                <img src="/images/project3.png" alt="YC Directory App" />
-                            </div>
-                            <h2>YC Directory - A Startup Showcase App</h2>
+                            <h2>Interactive 3D Portfolio Website</h2>
+                            <p className="text-white-50 mt-2">
+                                A modern 3D portfolio built with React, Three.js,
+                                GSAP animations, and smooth scrolling to showcase
+                                projects in an immersive way.
+                            </p>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
