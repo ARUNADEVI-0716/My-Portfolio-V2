@@ -4,6 +4,9 @@ import gsap from "gsap";
 import TitleHeader from "../components/TitleHeader";
 import TechIconCardExperience from "../components/models/tech_logos/TechIconCardExperience";
 import { techStackIcons } from "../constants";
+import ExpandedSkills from "../components/ExpandedSkills";
+
+const originalSkillNames = ["React", "Python", "Node.js", "Three.js"];
 // import { techStackImgs } from "../constants";
 
 const TechStack = () => {
@@ -14,7 +17,7 @@ const TechStack = () => {
         // The animation is staggered, meaning each card will animate in sequence
         // The animation ease is set to "power2.inOut", which is a slow-in fast-out ease
         gsap.fromTo(
-            ".tech-card",
+            ".tech-grid .tech-card",
             {
                 // Initial values
                 y: 50, // Move the cards down by 50px
@@ -47,9 +50,10 @@ const TechStack = () => {
               The key is set to the name of the tech stack icon, and the classnames are set to
               card-border, tech-card, overflow-hidden, and group. The xl:rounded-full and rounded-lg
               classes are only applied on larger screens. */}
-                    {techStackIcons.map((techStackIcon) => (
+                    {techStackIcons.map((techStackIcon, index) => (
                         <div
                             key={techStackIcon.name}
+                            aria-label={originalSkillNames[index]}
                             className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
                         >
                             {/* The tech-card-animated-bg div is used to create a background animation when the
@@ -65,7 +69,7 @@ const TechStack = () => {
                     text and make it take up the full width of the component. */}
                                 <div className="padding-x w-full">
                                     {/* The p tag contains the name of the tech stack icon. */}
-                                    <p>{techStackIcon.name}</p>
+                                    <p>{index < 2 ? techStackIcon.name : `${techStackIcon.name} · ${originalSkillNames[index]}`}</p>
                                 </div>
                             </div>
                         </div>
@@ -89,6 +93,7 @@ const TechStack = () => {
             </div>
           ))} */}
                 </div>
+                <ExpandedSkills />
             </div>
         </div>
     );

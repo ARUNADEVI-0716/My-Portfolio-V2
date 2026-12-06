@@ -276,7 +276,7 @@ section {
 
     .tech-grid {
         @apply grid gap-10 mt-16 place-items-center;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     }
 
 
@@ -326,6 +326,44 @@ section {
             }
         }
     }
+}
+
+@media (width < 1280px) {
+    .profile-layout {
+        height: auto;
+        flex-direction: column;
+    }
+
+    .profile-layout figure {
+        width: 100%;
+    }
+
+    .profile-layout .hero-3d-layout {
+        position: relative;
+        inset: auto;
+        height: 52vh;
+    }
+}
+
+@media (width >= 1280px) {
+    .profile-layout .profile-intro {
+        max-width: 32rem;
+    }
+}
+
+.expanded-skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+    gap: 1.5rem;
+}
+
+.expanded-skill-view {
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.expanded-skill-view:active {
+    cursor: grabbing;
 }
 
 /* Hero text slider starts */
