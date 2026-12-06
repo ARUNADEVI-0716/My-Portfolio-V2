@@ -1,30 +1,21 @@
-import { useGLTF } from "@react-three/drei";
+import { Bounds, OrbitControls } from "@react-three/drei";
+import { Canvas } from "@react-three/fiber";
+import { Suspense } from "react";
+import Computer from "./Computer";
 
-export function Computer(props) {
-    const { nodes, materials } = useGLTF(
-        "/models/computer-optimized-transformed.glb"
-    );
+const ContactExperience = () => (
+    <Canvas camera={{ position: [3, 2, 5], fov: 40 }} dpr={[1, 1.5]}>
+        <ambientLight intensity={0.75} />
+        <hemisphereLight args={["#fff4df", "#694329", 1.1]} />
+        <directionalLight position={[4, 6, 5]} intensity={2.2} />
+        <directionalLight position={[-4, 2, -3]} intensity={0.9} />
+        <OrbitControls makeDefault enablePan={false} enableZoom={false} />
+        <Suspense fallback={null}>
+            <Bounds fit clip observe margin={1.25}>
+                <Computer scale={0.01} />
+            </Bounds>
+        </Suspense>
+    </Canvas>
+);
 
-    return (
-        <group {...props} dispose={null}>
-            <group position={[-4.005, 67.549, 58.539]}>
-                <mesh
-                    castShadow
-                    receiveShadow
-                    geometry={nodes.Cube000_ComputerDesk_0001_1.geometry}
-                    material={materials["ComputerDesk.001"]}
-                />
-                <mesh
-                    castShadow
-                    receiveShadow
-                    geometry={nodes.Cube000_ComputerDesk_0001_2.geometry}
-                    material={materials["FloppyDisk.001"]}
-                />
-            </group>
-        </group>
-    );
-}
-
-useGLTF.preload("/models/computer-optimized-transformed.glb");
-
-export default Computer;
+export default ContactExperience;

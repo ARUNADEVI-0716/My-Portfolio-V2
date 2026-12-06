@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 import TitleHeader from "../components/TitleHeader";
 import ContactExperience from "../components/models/contact/ContactExperience";
 
 const Contact = () => {
-    const formRef = useRef(null);
+    const submitting = useRef(false);
     const [loading, setLoading] = useState(false);
+    const [feedback, setFeedback] = useState("");
     const [form, setForm] = useState({
         name: "",
         email: "",
@@ -14,27 +14,43 @@ const Contact = () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setForm({ ...form, [name]: value });
+        setForm((current) => ({ ...current, [name]: value }));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setLoading(true); // Show loading state
+        if (submitting.current || e.currentTarget.elements.botcheck.checked) return;
 
+        const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+        if (!accessKey) {
+            setFeedback("The contact form is currently unavailable. Please try again later.");
+            return;
+        }
+
+        submitting.current = true;
+        setLoading(true);
+        setFeedback("Sending your message…");
         try {
-            await emailjs.sendForm(
-                import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-                import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-                formRef.current,
-                import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-            );
-
-            // Reset form and stop loading
+            const payload = new FormData(e.currentTarget);
+            payload.set("access_key", accessKey);
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { Accept: "application/json" },
+                body: payload,
+                signal: AbortSignal.timeout(20000),
+            });
+            const result = await response.json();
+            if (!response.ok || result.success !== true) {
+                setFeedback("We could not send your message. Please try again.");
+                return;
+            }
             setForm({ name: "", email: "", message: "" });
-        } catch (error) {
-            console.error("EmailJS Error:", error); // Optional: show toast
+            setFeedback("Message sent. Thank you for getting in touch!");
+        } catch {
+            setFeedback("We could not send your message. Please try again.");
         } finally {
-            setLoading(false); // Always stop loading, even on error
+            submitting.current = false;
+            setLoading(false);
         }
     };
 
@@ -49,7 +65,6 @@ const Contact = () => {
                     <div className="xl:col-span-5">
                         <div className="flex-center card-border rounded-xl p-10">
                             <form
-                                ref={formRef}
                                 onSubmit={handleSubmit}
                                 className="w-full flex flex-col gap-7"
                             >
@@ -61,6 +76,7 @@ const Contact = () => {
                                         name="name"
                                         value={form.name}
                                         onChange={handleChange}
+                                        readOnly={loading}
                                         placeholder="What’s your good name?"
                                         required
                                     />
@@ -74,6 +90,7 @@ const Contact = () => {
                                         name="email"
                                         value={form.email}
                                         onChange={handleChange}
+                                        readOnly={loading}
                                         placeholder="What’s your email address?"
                                         required
                                     />
@@ -86,13 +103,15 @@ const Contact = () => {
                                         name="message"
                                         value={form.message}
                                         onChange={handleChange}
+                                        readOnly={loading}
                                         placeholder="How can I help you?"
                                         rows="5"
                                         required
                                     />
                                 </div>
 
-                                <button type="submit">
+                                <input type="checkbox" name="botcheck" hidden tabIndex={-1} />
+                                <button type="submit" disabled={loading}>
                                     <div className="cta-button group">
                                         <div className="bg-circle" />
                                         <p className="text">
@@ -103,11 +122,14 @@ const Contact = () => {
                                         </div>
                                     </div>
                                 </button>
+                                <p role="status" className="empty:sr-only text-white-50 text-sm">
+                                    {feedback}
+                                </p>
                             </form>
                         </div>
                     </div>
-                    <div className="xl:col-span-7 min-h-96">
-                        <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
+                    <div className="xl:col-span-7 min-h-96 relative">
+                        <div className="bg-[#cd7c2e] absolute inset-0 hover:cursor-grab rounded-3xl overflow-hidden">
                             <ContactExperience />
                         </div>
                     </div>
