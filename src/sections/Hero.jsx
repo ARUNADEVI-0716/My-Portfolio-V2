@@ -2,7 +2,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
-import { words } from "../constants";
+import { resumeUrl, words } from "../constants";
 import HeroExperience from "../components/models/hero_models/HeroExperience";
 
 const Hero = () => {
@@ -64,11 +64,20 @@ const Hero = () => {
                             </p>
                         </div>
 
-                        <Button
-                            text="See My Work"
-                            className="md:w-80 md:h-16 w-60 h-12"
-                            id="counter"
-                        />
+                        <div className="relative z-20 flex flex-col items-start gap-3">
+                            <Button
+                                text="See My Work"
+                                className="md:w-80 md:h-16 w-60 h-12"
+                                id="counter"
+                            />
+                            <div className="flex flex-wrap gap-2" aria-label="Résumé actions" role="group">
+                                <a href={resumeUrl} download className="project-link">Download résumé</a>
+                                <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="project-link">
+                                    View résumé <span aria-hidden="true">↗</span>
+                                    <span className="sr-only"> (opens in a new tab)</span>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </header>
 

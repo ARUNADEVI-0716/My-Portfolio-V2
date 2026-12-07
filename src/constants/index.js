@@ -101,18 +101,30 @@ const techStackIcons = [
     },
 ];
 
-const socialImgs = [
+const resumeUrl = "/resume/arunadevi-m.pdf";
+
+const professionalLinks = [
     {
-        name: "linkedin",
+        name: "GitHub",
+        imgPath: "/models/skills/github.svg",
+        url: "https://github.com/ARUNADEVI-0716",
+    },
+    {
+        name: "LinkedIn",
         imgPath: "/images/linkedin.png",
-        url : "https://www.linkedin.com/in/arunadevi-m-cse-267387327",
+        url: "https://www.linkedin.com/in/arunadevi-m-cse-267387327",
+    },
+    {
+        name: "Email",
+        url: "mailto:arunadevi162007@gmail.com",
     },
 ];
 export {
     words,
     abilities,
     counterItems,
-    socialImgs,
+    professionalLinks,
+    resumeUrl,
     techStackIcons,
     techStackImgs,
     navLinks,
