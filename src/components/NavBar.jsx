@@ -42,8 +42,12 @@ const NavBar = () => {
                     </ul>
                 </nav>
 
+                <a href="#experience" className="px-2 py-2 text-sm text-white-50 hover:text-white lg:hidden">
+                    Experience
+                </a>
+
                 <a href="#contact" className="contact-btn group">
-                    <div className="inner">
+                    <div className="inner max-sm:!px-3">
                         <span>Contact me</span>
                     </div>
                 </a>

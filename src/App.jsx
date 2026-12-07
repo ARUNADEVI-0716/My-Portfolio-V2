@@ -4,6 +4,7 @@ import TechStack from "./sections/TechStack";
 import Hero from "./sections/Hero";
 import ShowcaseSection from "./sections/ShowcaseSection";
 import FeatureCards from "./sections/FeatureCards";
+import Experience from "./sections/Experience";
 import Navbar from "./components/NavBar";
 
 const App = () => (
@@ -12,6 +13,7 @@ const App = () => (
         <Hero />
         <ShowcaseSection />
         <FeatureCards />
+        <Experience />
         <TechStack />
         <Contact />
         <Footer />
