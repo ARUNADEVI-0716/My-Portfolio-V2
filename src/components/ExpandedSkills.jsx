@@ -1,14 +1,15 @@
-import { Component, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { View } from "@react-three/drei";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMediaQuery } from "react-responsive";
-import ExpandedSkillScene from "./models/tech_logos/ExpandedSkillScene";
 import { skillGroups } from "../constants/skills";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const ExpandedSkillScene = lazy(() => import("./models/tech_logos/ExpandedSkillScene"));
 
 class SceneBoundary extends Component {
     state = { failed: false };

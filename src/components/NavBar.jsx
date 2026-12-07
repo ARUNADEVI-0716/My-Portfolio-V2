@@ -1,59 +1,77 @@
-import { useState, useEffect } from "react";
-
+import { useEffect, useRef, useState } from "react";
 import { navLinks } from "../constants";
 
-const NavBar = () => {
-    // track if the user has scrolled down the page
+const sectionLinks = ["#hero", ...navLinks.map(({ link }) => link), "#contact"];
+
+export default function NavBar() {
     const [scrolled, setScrolled] = useState(false);
+    const [active, setActive] = useState("#hero");
+    const menu = useRef(null);
+    const menuToggle = useRef(null);
 
     useEffect(() => {
-        // create an event listener for when the user scrolls
-        const handleScroll = () => {
-            // check if the user has scrolled down at least 10px
-            // if so, set the state to true
-            const isScrolled = window.scrollY > 10;
-            setScrolled(isScrolled);
+        const sections = sectionLinks.map((link) => document.querySelector(link)).filter(Boolean);
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            setScrolled(window.scrollY > 10);
+            const current = sections.findLast((section) => section.getBoundingClientRect().top <= 112);
+            const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+            setActive(atEnd ? "#contact" : current ? `#${current.id}` : "#hero");
         };
-
-        // add the event listener to the window
-        window.addEventListener("scroll", handleScroll);
-
-        // cleanup the event listener when the component is unmounted
-        return () => window.removeEventListener("scroll", handleScroll);
+        const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        };
+        update();
+        window.addEventListener("scroll", schedule, { passive: true });
+        window.addEventListener("resize", schedule);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener("scroll", schedule);
+            window.removeEventListener("resize", schedule);
+        };
     }, []);
+
+    const closeMenu = () => {
+        menu.current.open = false;
+        menuToggle.current.focus({ preventScroll: true });
+    };
+    const current = (link) => active === link ? "location" : undefined;
 
     return (
         <header className={`navbar ${scrolled ? "scrolled" : "not-scrolled"}`}>
+            <a className="skip-link" href="#main-content">Skip to content</a>
             <div className="inner">
-                <a href="#hero" className="logo">
-                    Arunadevi M
-                </a>
+                <a href="#hero" className="logo" aria-current={current("#hero")}>Arunadevi M</a>
 
-                <nav className="desktop">
+                <nav className="desktop" aria-label="Portfolio sections">
                     <ul>
                         {navLinks.map(({ link, name }) => (
-                            <li key={name} className="group">
-                                <a href={link}>
+                            <li key={link} className="group">
+                                <a href={link} aria-current={current(link)}>
                                     <span>{name}</span>
-                                    <span className="underline" />
+                                    <span className="underline" aria-hidden="true" />
                                 </a>
                             </li>
                         ))}
                     </ul>
                 </nav>
 
-                <details className="relative text-sm text-white-50 lg:hidden">
-                    <summary className="cursor-pointer rounded-md px-2 py-2 hover:text-white">Sections</summary>
+                <details ref={menu} className="mobile-nav relative xl:hidden"
+                    onKeyDown={(event) => {
+                        if (event.key !== "Escape" || !menu.current.open) return;
+                        event.preventDefault();
+                        closeMenu();
+                    }}>
+                    <summary ref={menuToggle} className="cursor-pointer rounded-md px-2 py-2 hover:text-white">
+                        Sections <span aria-hidden="true">▾</span>
+                    </summary>
                     <nav aria-label="Portfolio sections" className="card-border absolute left-1/2 z-10 mt-2 w-40 -translate-x-1/2 rounded-lg p-1">
                         <ul>
                             {navLinks.map(({ link, name }) => (
                                 <li key={link}>
-                                    <a href={link} className="block rounded-md px-3 py-2 hover:bg-white/10"
-                                        onClick={(event) => {
-                                            const menu = event.currentTarget.closest("details");
-                                            menu.open = false;
-                                            menu.querySelector("summary").focus({ preventScroll: true });
-                                        }}>
+                                    <a href={link} aria-current={current(link)}
+                                        className="block rounded-md px-3 py-2 hover:bg-white/10" onClick={closeMenu}>
                                         {name}
                                     </a>
                                 </li>
@@ -62,14 +80,10 @@ const NavBar = () => {
                     </nav>
                 </details>
 
-                <a href="#contact" className="contact-btn group">
-                    <div className="inner max-sm:!px-3">
-                        <span>Contact me</span>
-                    </div>
+                <a href="#contact" className="contact-btn group" aria-current={current("#contact")}>
+                    <span className="inner">Contact me</span>
                 </a>
             </div>
         </header>
     );
 }
-
-export default NavBar;

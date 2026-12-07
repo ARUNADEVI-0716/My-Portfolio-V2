@@ -1,24 +1,24 @@
-<<<<<<< HEAD
-# React + Vite
+# My-Portfolio-V2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Arunadevi M’s portfolio presents technical case studies, internship experience, interactive 3D skills, research, achievements, and professional links. It uses React, Vite, Tailwind CSS, GSAP, and React Three Fiber.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```sh
+npm ci
+npm run dev
+```
 
-## React Compiler
+To enable the contact form, copy `.env.example` to `.env.local` and configure your own `VITE_WEB3FORMS_ACCESS_KEY`. Keep local environment files out of Git.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Validate a change
 
-## Expanding the ESLint configuration
+```sh
+npm run lint
+npm run build
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# My-Portfolio
-My personal portfolio website showcasing projects, skills, and cybersecurity interests
->>>>>>> f63e8c682666ed99cbb40510127c239c357777a4
+The production build is written to `dist/`. The hero, legacy skill cards and contact panel retain their original 3D assets. Expanded skills share a viewport-scissored canvas. Lower-page scenes load as they approach the viewport.
 
-
-
+The original skill cards use a local copy of the [Potsdamer Platz HDRI](https://polyhaven.com/a/potsdamer_platz) by Greg Zaal (CC0). Poly Haven's [CC0 asset license](https://polyhaven.com/license) permits redistribution. The bundled file is the [1K map from the pinned Drei assets revision](https://github.com/pmndrs/drei-assets/blob/456060a26bbeb8fdf79326f224b6d99b8bcce736/hdri/potsdamer_platz_1k.hdr) used by the city preset.

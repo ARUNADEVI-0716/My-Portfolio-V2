@@ -2,9 +2,12 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 import TitleHeader from "../components/TitleHeader";
-import TechIconCardExperience from "../components/models/tech_logos/TechIconCardExperience";
+import { lazy } from "react";
+import SceneViewport from "../components/SceneViewport";
 import { techStackIcons } from "../constants";
 import ExpandedSkills from "../components/ExpandedSkills";
+
+const TechIconCardExperience = lazy(() => import("../components/models/tech_logos/TechIconCardExperience"));
 
 const originalSkillNames = ["React", "Python", "Node.js", "Three.js"];
 // import { techStackImgs } from "../constants";
@@ -12,30 +15,18 @@ const originalSkillNames = ["React", "Python", "Node.js", "Three.js"];
 const TechStack = () => {
     // Animate the tech cards in the skills section
     useGSAP(() => {
-        // This animation is triggered when the user scrolls to the #skills wrapper
-        // The animation starts when the top of the wrapper is at the center of the screen
-        // The animation is staggered, meaning each card will animate in sequence
-        // The animation ease is set to "power2.inOut", which is a slow-in fast-out ease
-        gsap.fromTo(
-            ".tech-grid .tech-card",
-            {
-                // Initial values
-                y: 50, // Move the cards down by 50px
-                opacity: 0, // Set the opacity to 0
-            },
-            {
-                // Final values
-                y: 0, // Move the cards back to the top
-                opacity: 1, // Set the opacity to 1
-                duration: 1, // Duration of the animation
-                ease: "power2.inOut", // Ease of the animation
-                stagger: 0.2, // Stagger the animation by 0.2 seconds
-                scrollTrigger: {
-                    trigger: "#skills", // Trigger the animation when the user scrolls to the #skills wrapper
-                    start: "top center", // Start the animation when the top of the wrapper is at the center of the screen
-                },
-            }
-        );
+        const media = gsap.matchMedia();
+        media.add("(prefers-reduced-motion: no-preference)", () => {
+            gsap.fromTo(".tech-grid .tech-card", { y: 50, opacity: 0 }, {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: "power2.inOut",
+                stagger: 0.2,
+                scrollTrigger: { trigger: "#skills", start: "top center" },
+            });
+        });
+        return () => media.revert();
     });
 
     return (
@@ -62,9 +53,9 @@ const TechStack = () => {
                             <div className="tech-card-content">
                                 {/* The tech-icon-wrapper div contains the TechIconCardExperience component,
                     which renders the 3D model of the tech stack icon. */}
-                                <div className="tech-icon-wrapper">
-                                    <TechIconCardExperience model={techStackIcon} />
-                                </div>
+                                <SceneViewport className="tech-icon-wrapper">
+                                    {(frameloop) => <TechIconCardExperience model={techStackIcon} frameloop={frameloop} />}
+                                </SceneViewport>
                                 {/* The padding-x and w-full classes are used to add horizontal padding to the
                     text and make it take up the full width of the component. */}
                                 <div className="padding-x w-full">

@@ -1,6 +1,8 @@
-import { useRef, useState } from "react";
+import { lazy, useRef, useState } from "react";
 import TitleHeader from "../components/TitleHeader";
-import ContactExperience from "../components/models/contact/ContactExperience";
+import SceneViewport from "../components/SceneViewport";
+
+const ContactExperience = lazy(() => import("../components/models/contact/ContactExperience"));
 
 const Contact = () => {
     const submitting = useRef(false);
@@ -129,9 +131,9 @@ const Contact = () => {
                         </div>
                     </div>
                     <div className="xl:col-span-7 min-h-96 relative">
-                        <div className="bg-[#cd7c2e] absolute inset-0 hover:cursor-grab rounded-3xl overflow-hidden">
-                            <ContactExperience />
-                        </div>
+                        <SceneViewport className="bg-[#cd7c2e] absolute inset-0 hover:cursor-grab rounded-3xl overflow-hidden">
+                            {(frameloop) => <ContactExperience frameloop={frameloop} />}
+                        </SceneViewport>
                     </div>
                 </div>
             </div>

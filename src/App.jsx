@@ -12,14 +12,16 @@ import Navbar from "./components/NavBar";
 const App = () => (
     <>
         <Navbar />
-        <Hero />
-        <ShowcaseSection />
-        <FeatureCards />
-        <Experience />
-        <TechStack />
-        <Research />
-        <Achievements />
-        <Contact />
+        <main id="main-content" tabIndex={-1}>
+            <Hero />
+            <ShowcaseSection />
+            <FeatureCards />
+            <Experience />
+            <TechStack />
+            <Research />
+            <Achievements />
+            <Contact />
+        </main>
         <Footer />
     </>
 );

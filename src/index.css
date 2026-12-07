@@ -122,7 +122,7 @@ section {
         }
 
         nav.desktop {
-            @apply hidden lg:flex items-center;
+            @apply hidden xl:flex items-center;
 
             ul {
                 @apply flex space-x-8;
@@ -550,4 +550,124 @@ html:has(.certificate-dialog[open]) {
 
 .card:hover::before {
     opacity: 1;
+}
+/* Keep fixed navigation clear of hash targets and keyboard focus. */
+html {
+    scroll-padding-top: 6rem;
+}
+
+.navbar > .inner {
+    gap: 0.75rem;
+}
+
+.navbar .logo,
+.navbar .contact-btn,
+.mobile-nav summary {
+    white-space: nowrap;
+}
+
+.mobile-nav {
+    color: var(--color-white-50);
+}
+
+.mobile-nav summary {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    list-style: none;
+}
+
+.mobile-nav summary::-webkit-details-marker {
+    display: none;
+}
+
+.desktop a[aria-current="location"] .underline {
+    width: 100%;
+}
+
+.mobile-nav a[aria-current="location"] {
+    background: rgb(255 255 255 / 14%);
+    color: white;
+    font-weight: 600;
+}
+
+.navbar .contact-btn[aria-current="location"] {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+}
+
+:where(a, button, summary, input, textarea, [tabindex="0"]):focus-visible {
+    outline: 2px solid #9ed1ff;
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.75rem;
+    clip-path: inset(50%);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    background: white;
+    color: black;
+}
+
+.skip-link:focus {
+    clip-path: none;
+}
+
+@media (max-width: 639px) {
+    html {
+        scroll-padding-top: 4.5rem;
+    }
+
+    .navbar {
+        padding: 0.75rem 0.875rem;
+    }
+
+    .navbar > .inner {
+        gap: 0.375rem;
+        font-size: 0.8125rem;
+    }
+
+    .navbar .logo {
+        font-size: 1rem;
+    }
+
+    .navbar .contact-btn .inner {
+        padding-inline: 0.625rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body {
+        scroll-behavior: auto;
+    }
+
+    .slide .wrapper,
+    .marquee-box {
+        animation: none;
+    }
+
+    .navbar,
+    .navbar *,
+    .cta-button *,
+    .project-link {
+        transition-duration: 0s;
+    }
+}
+
+main :is(#hero, #work, #experience, #skills, #research, #achievements, #contact) {
+    scroll-margin-top: 0;
+}
+
+@media (max-width: 639px) {
+    .hero-text .slide {
+        position: static;
+        vertical-align: top;
+        height: 1.5em;
+        padding: 0 0.25rem;
+    }
 }

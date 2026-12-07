@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/all";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { counterItems } from "../constants";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,7 +11,8 @@ const AnimatedCounter = () => {
     const countersRef = useRef([]);
 
     useGSAP(() => {
-        countersRef.current.forEach((counter, index) => {
+        const media = gsap.matchMedia();
+        media.add("(prefers-reduced-motion: no-preference)", () => countersRef.current.forEach((counter, index) => {
             const numberElement = counter.querySelector(".counter-value");
             const item = counterItems[index];
 
@@ -29,8 +30,9 @@ const AnimatedCounter = () => {
                     start: "top center",
                 },
             });
-        }, counterRef);
-    }, []);
+        }));
+        return () => media.revert();
+    }, { scope: counterRef });
 
     return (
         <div id="counter" ref={counterRef} className="padding-x-lg xl:mt-0 mt-32">
@@ -42,7 +44,7 @@ const AnimatedCounter = () => {
                         className="bg-zinc-900 rounded-lg p-10 flex flex-col justify-center"
                     >
                         <div className="counter-number text-white-50 text-5xl font-bold mb-2">
-                            <span className="counter-value">0</span>{item.suffix}
+                            <span className="counter-value">{item.value}</span>{item.suffix}
                         </div>
                         <div className="text-white-50 text-lg">{item.label}</div>
                     </div>

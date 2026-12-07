@@ -3,8 +3,8 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 import Computer from "./Computer";
 
-const ContactExperience = () => (
-    <Canvas camera={{ position: [3, 2, 5], fov: 40 }} dpr={[1, 1.5]}>
+const ContactExperience = ({ frameloop }) => (
+    <Canvas frameloop={frameloop} camera={{ position: [3, 2, 5], fov: 40 }} dpr={[1, 1.5]}>
         <ambientLight intensity={0.75} />
         <hemisphereLight args={["#fff4df", "#694329", 1.1]} />
         <directionalLight position={[4, 6, 5]} intensity={2.2} />

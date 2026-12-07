@@ -1,40 +1,34 @@
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 
-const Particles = ({ count = 200 }) => {
+const Particles = ({ count = 200, animate }) => {
     const mesh = useRef();
 
-    const particles = useMemo(() => {
-        const temp = [];
+    const { positions, speeds } = useMemo(() => {
+        let seed = 13;
+        const next = () => {
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            return seed / 4294967296;
+        };
+        const positions = new Float32Array(count * 3);
+        const speeds = new Float32Array(count);
         for (let i = 0; i < count; i++) {
-            temp.push({
-                position: [
-                    (Math.random() - 0.5) * 10,
-                    Math.random() * 10 + 5, // higher starting point
-                    (Math.random() - 0.5) * 10,
-                ],
-                speed: 0.005 + Math.random() * 0.001,
-            });
+            positions.set([(next() - 0.5) * 10, next() * 10 + 5, (next() - 0.5) * 10], i * 3);
+            speeds[i] = 0.005 + next() * 0.001;
         }
-        return temp;
+        return { positions, speeds };
     }, [count]);
 
     useFrame(() => {
+        if (!animate) return;
         const positions = mesh.current.geometry.attributes.position.array;
         for (let i = 0; i < count; i++) {
             let y = positions[i * 3 + 1];
-            y -= particles[i].speed;
+            y -= speeds[i];
             if (y < -2) y = Math.random() * 10 + 5;
             positions[i * 3 + 1] = y;
         }
         mesh.current.geometry.attributes.position.needsUpdate = true;
-    });
-
-    const positions = new Float32Array(count * 3);
-    particles.forEach((p, i) => {
-        positions[i * 3] = p.position[0];
-        positions[i * 3 + 1] = p.position[1];
-        positions[i * 3 + 2] = p.position[2];
     });
 
     return (

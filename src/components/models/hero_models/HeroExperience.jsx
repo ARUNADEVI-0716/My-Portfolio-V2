@@ -7,12 +7,13 @@ import HeroLights from "./HeroLights";
 import Particles from "./Particles";
 import { Suspense } from "react";
 
-const HeroExperience = () => {
+const HeroExperience = ({ frameloop }) => {
     const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
+    const reducedMotion = useMediaQuery({ query: "(prefers-reduced-motion: reduce)" });
     const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
 
     return (
-        <Canvas camera={{ position: [0, 0, 15], fov: 45 }}>
+        <Canvas frameloop={reducedMotion && frameloop === "always" ? "demand" : frameloop} camera={{ position: [0, 0, 15], fov: 45 }}>
             {/* deep blue ambient */}
             <ambientLight intensity={0.2} color="#1a1a40" />
             {/* Configure OrbitControls to disable panning and control zoom based on device type */}
@@ -27,7 +28,7 @@ const HeroExperience = () => {
 
             <Suspense fallback={null}>
                 <HeroLights />
-                <Particles count={100} />
+                <Particles count={100} animate={!reducedMotion} />
                 <group
                     scale={isMobile ? 0.7 : 1}
                     position={[0, -3.5, 0]}

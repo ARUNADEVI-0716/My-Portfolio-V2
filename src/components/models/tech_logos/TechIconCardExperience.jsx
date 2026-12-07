@@ -1,9 +1,11 @@
 import { Environment, Float, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
+import { useMediaQuery } from "react-responsive";
 import * as THREE from "three";
 
-const TechIconCardExperience = ({ model }) => {
+const TechIconCardExperience = ({ frameloop, model }) => {
+    const reducedMotion = useMediaQuery({ query: "(prefers-reduced-motion: reduce)" });
     const scene = useGLTF(model.modelPath);
 
     useEffect(() => {
@@ -16,10 +18,10 @@ const TechIconCardExperience = ({ model }) => {
                 }
             });
         }
-    }, [scene]);
+    }, [model.name, scene]);
 
     return (
-        <Canvas>
+        <Canvas frameloop={reducedMotion && frameloop === "always" ? "demand" : frameloop}>
             <ambientLight intensity={0.3} />
             <directionalLight position={[5, 5, 5]} intensity={1} />
             <spotLight
@@ -28,7 +30,9 @@ const TechIconCardExperience = ({ model }) => {
                 penumbra={1}
                 intensity={2}
             />
-            <Environment preset="city" />
+            <Suspense fallback={null}>
+                <Environment files="/models/potsdamer_platz_1k.hdr" />
+            </Suspense>
 
             {/*
         The Float component from @react-three/drei is used to
@@ -47,7 +51,7 @@ const TechIconCardExperience = ({ model }) => {
         THREE.Group object contains all the objects (meshes, lights)
         that make up the 3D model.
       */}
-            <Float speed={5.5} rotationIntensity={0.5} floatIntensity={0.9}>
+            <Float enabled={!reducedMotion} speed={5.5} rotationIntensity={0.5} floatIntensity={0.9}>
                 <group scale={model.scale} rotation={model.rotation}>
                     <primitive object={scene.scene} />
                 </group>
