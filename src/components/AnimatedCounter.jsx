@@ -12,7 +12,7 @@ const AnimatedCounter = () => {
 
     useGSAP(() => {
         countersRef.current.forEach((counter, index) => {
-            const numberElement = counter.querySelector(".counter-number");
+            const numberElement = counter.querySelector(".counter-value");
             const item = counterItems[index];
 
             // Set initial value to 0
@@ -28,10 +28,6 @@ const AnimatedCounter = () => {
                     trigger: "#counter",
                     start: "top center",
                 },
-                // Add the suffix after counting is complete
-                onComplete: () => {
-                    numberElement.textContent = `${item.value}${item.suffix}`;
-                },
             });
         }, counterRef);
     }, []);
@@ -46,7 +42,7 @@ const AnimatedCounter = () => {
                         className="bg-zinc-900 rounded-lg p-10 flex flex-col justify-center"
                     >
                         <div className="counter-number text-white-50 text-5xl font-bold mb-2">
-                            0 {item.suffix}
+                            <span className="counter-value">0</span>{item.suffix}
                         </div>
                         <div className="text-white-50 text-lg">{item.label}</div>
                     </div>

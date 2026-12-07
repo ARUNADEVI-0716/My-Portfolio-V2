@@ -21,8 +21,8 @@ const words = [
 ];
 
 const counterItems = [
-    { value: 0, suffix: "+", label: "Years of Experience" },
-    { value: 2, suffix: "+", label: "Completed Projects" },
+    { value: 7, suffix: "+", label: "Projects Developed" },
+    { value: 30, suffix: "+", label: "Technical Skills" },
 ];
 
 const abilities = [

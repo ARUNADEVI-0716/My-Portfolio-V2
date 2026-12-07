@@ -366,6 +366,43 @@ section {
     cursor: grabbing;
 }
 
+.project-link {
+    @apply inline-flex min-h-10 items-center gap-1 rounded-md border border-white/20 px-3 py-2 text-sm font-medium text-white-50;
+}
+
+.project-link:hover {
+    @apply border-white/50 underline underline-offset-4;
+}
+
+.project-dialog {
+    @apply m-auto max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl border border-white/20 bg-black-100 text-white;
+    scrollbar-gutter: stable;
+}
+
+.project-dialog::backdrop {
+    background: rgb(0 0 0 / 80%);
+}
+
+.project-flow {
+    @apply flex flex-col gap-3 md:flex-row;
+}
+
+.project-flow li {
+    @apply relative flex-1 list-none rounded-lg border border-white/15 px-3 py-3 text-sm text-white-50;
+}
+
+.project-flow li + li::before {
+    content: "↓" / "";
+    @apply absolute -top-3 left-5 -translate-y-1/2 bg-black-100 px-1;
+}
+
+@media (width >= 768px) {
+    .project-flow li + li::before {
+        content: "→" / "";
+        @apply -left-2 top-1/2 px-0.5;
+    }
+}
+
 /* Hero text slider starts */
 .slide {
     display: inline-block;
