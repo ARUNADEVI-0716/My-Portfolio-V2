@@ -11,6 +11,14 @@ const navLinks = [
         name: "Skills",
         link: "#skills",
     },
+    {
+        name: "Research",
+        link: "#research",
+    },
+    {
+        name: "Achievements",
+        link: "#achievements",
+    },
 ];
 
 const words = [

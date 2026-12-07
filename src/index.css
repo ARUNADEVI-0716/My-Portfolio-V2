@@ -383,6 +383,10 @@ section {
     background: rgb(0 0 0 / 80%);
 }
 
+html:has(.certificate-dialog[open]) {
+    overflow: hidden;
+}
+
 .project-flow {
     @apply flex flex-col gap-3 md:flex-row;
 }
